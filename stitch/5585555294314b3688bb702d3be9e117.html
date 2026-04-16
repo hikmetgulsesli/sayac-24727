@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAYACIM - Bilgi Paneli</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#510017",
+                    "on-primary-fixed": "#000000",
+                    "outline": "#747779",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-tertiary": "#ffeef4",
+                    "on-background": "#2c2f31",
+                    "tertiary-fixed": "#ff8ed2",
+                    "on-secondary-fixed": "#4c2e00",
+                    "primary-container": "#9396ff",
+                    "surface-container-low": "#eef1f3",
+                    "on-tertiary-fixed-variant": "#6e1354",
+                    "surface-container-high": "#dfe3e6",
+                    "primary": "#4647d3",
+                    "primary-dim": "#3939c7",
+                    "on-surface-variant": "#595c5e",
+                    "error-container": "#f74b6d",
+                    "secondary-container": "#ffc885",
+                    "inverse-primary": "#8083ff",
+                    "on-secondary": "#fff0e3",
+                    "primary-fixed-dim": "#8387ff",
+                    "background": "#f5f7f9",
+                    "outline-variant": "#abadaf",
+                    "on-secondary-fixed-variant": "#724700",
+                    "inverse-surface": "#0b0f10",
+                    "on-primary": "#f4f1ff",
+                    "on-primary-container": "#0a0081",
+                    "surface-tint": "#4647d3",
+                    "primary-fixed": "#9396ff",
+                    "error": "#b41340",
+                    "tertiary-dim": "#882a69",
+                    "secondary-fixed-dim": "#ffb554",
+                    "on-surface": "#2c2f31",
+                    "surface": "#f5f7f9",
+                    "on-tertiary-container": "#63054a",
+                    "on-secondary-container": "#663f00",
+                    "on-tertiary-fixed": "#3b002b",
+                    "surface-container-highest": "#d9dde0",
+                    "surface-dim": "#d0d5d8",
+                    "tertiary": "#963776",
+                    "on-error": "#ffefef",
+                    "secondary-fixed": "#ffc885",
+                    "surface-variant": "#d9dde0",
+                    "surface-container": "#e5e9eb",
+                    "secondary-dim": "#714600",
+                    "error-dim": "#a70138",
+                    "secondary": "#815100",
+                    "on-primary-fixed-variant": "#0e009d",
+                    "tertiary-fixed-dim": "#ef81c4",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#ff8ed2",
+                    "surface-bright": "#f5f7f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "mono": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(245, 247, 249, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#f5f7f9] dark:bg-slate-950">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="text-xl font-black text-indigo-600 dark:text-indigo-400 tracking-tighter">SAYACIM</span>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-indigo-700 dark:text-indigo-300 font-semibold text-xs uppercase tracking-widest hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-300 px-3 py-1 rounded-full" href="#">Anasayfa</a>
+<a class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-widest hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-300 px-3 py-1 rounded-full" href="#">Geçmiş</a>
+<a class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-widest hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-300 px-3 py-1 rounded-full" href="#">İstatistik</a>
+</nav>
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400">info</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-12 px-4 md:px-8">
+<div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<section class="lg:col-span-12 mb-6">
+<h1 class="text-3xl font-bold tracking-tight text-on-background font-headline mb-2">Bilgi Paneli</h1>
+<p class="text-on-surface-variant max-w-2xl">SAYACIM uygulamasını daha verimli kullanmak için klavye kısayollarını ve sistem limitlerini buradan inceleyebilirsiniz.</p>
+</section>
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-8 shadow-[0_20px_40px_-10px_rgba(44,47,49,0.08)]">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">keyboard</span>
+</div>
+<div>
+<h2 class="text-xl font-bold font-headline text-on-background">Klavye Kısayolları</h2>
+<span class="text-[10px] font-medium tracking-widest uppercase text-outline">Hızlı Erişim</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg transition-colors hover:bg-surface-container">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+<span class="font-medium text-on-surface">Değeri Artır</span>
+</div>
+<kbd class="px-3 py-1 bg-surface-container-highest rounded-md font-mono text-sm border-b-2 border-outline-variant text-on-surface">Enter</kbd>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg transition-colors hover:bg-surface-container">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">remove_circle</span>
+<span class="font-medium text-on-surface">Değeri Azalt</span>
+</div>
+<kbd class="px-3 py-1 bg-surface-container-highest rounded-md font-mono text-sm border-b-2 border-outline-variant text-on-surface">Backspace</kbd>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg transition-colors hover:bg-surface-container">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">restart_alt</span>
+<span class="font-medium text-on-surface">Sayacı Sıfırla</span>
+</div>
+<kbd class="px-3 py-1 bg-surface-container-highest rounded-md font-mono text-sm border-b-2 border-outline-variant text-on-surface">Escape</kbd>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg transition-colors hover:bg-surface-container">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">save</span>
+<span class="font-medium text-on-surface">Kaydet</span>
+</div>
+<div class="flex gap-1">
+<kbd class="px-3 py-1 bg-surface-container-highest rounded-md font-mono text-sm border-b-2 border-outline-variant text-on-surface">Ctrl</kbd>
+<span class="text-outline-variant self-center">+</span>
+<kbd class="px-3 py-1 bg-surface-container-highest rounded-md font-mono text-sm border-b-2 border-outline-variant text-on-surface">S</kbd>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_20px_40px_-10px_rgba(44,47,49,0.08)]">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-2xl">rule</span>
+</div>
+<h3 class="text-lg font-bold font-headline text-on-background">Limit Bilgileri</h3>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-medium tracking-widest uppercase text-outline">Minimum Değer</span>
+<span class="font-mono text-sm font-bold text-secondary">0</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1 rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-medium tracking-widest uppercase text-outline">Maksimum Değer</span>
+<span class="font-mono text-sm font-bold text-primary">99.999</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-surface-container rounded-lg">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">lightbulb</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                Sayaç limitlerine ulaşıldığında sistem sesli uyarı verir ve otomatik kaydetme özelliği devreye girer.
+                            </p>
+</div>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-xl bg-primary aspect-video flex items-center justify-center group cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-dim opacity-90 transition-opacity group-hover:opacity-100"></div>
+<img alt="Teknoloji" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="Modern minimalist workspace with mechanical keyboard and soft blue lighting focused on design details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxyOvYoyDiYuPES2FPF3NLQOkqE0LBTYXwMRPcRi05NJtPBIwDWcoyqmtUXAs1sv6CDA2uIX9fGm-yEqCPLzvcdZzi15x2Wrwqyi7X-dp0qcQAioHBvkfZSJpKN5mUlMZTMStCAC8ngrmlXA8Va0hWdbeIdIx4VjEjSmx6Nr52KflUgsrUAqu_aH8bH_BBXCBohowkIu-WHa90BtB_YWcfxjPXqwZeP1tFJ2UxoxkkFxFH87XRmm17KiwC68l1WOS_Lk9RFc18-gE"/>
+<div class="relative z-10 text-center px-6">
+<span class="material-symbols-outlined text-white text-5xl mb-4 block">play_circle</span>
+<p class="text-white font-bold font-headline">Hızlı Başlangıç Rehberi</p>
+<p class="text-white/70 text-xs mt-2 uppercase tracking-widest">Videoyu İzle</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-on-background/20 backdrop-blur-sm">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.2)]">
+<div class="p-6 flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<h2 class="text-xl font-bold font-headline text-on-background">Uygulama Bilgileri</h2>
+</div>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8">
+<div class="space-y-8">
+<div class="flex items-start gap-5">
+<div class="mt-1 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">info</span>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-1">Versiyon 1.0.0</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                Kinetic Softness tasarım diliyle geliştirilen SAYACIM, kullanıcı deneyimini ön planda tutan bir dijital araçtır.
+                            </p>
+</div>
+</div>
+<div class="flex items-start gap-5">
+<div class="mt-1 w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-2xl">sync</span>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-1">Veri Güvenliği</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                Tüm verileriniz yerel depolama biriminizde (Local Storage) güvenle saklanır ve üçüncü taraflarla paylaşılmaz.
+                            </p>
+</div>
+</div>
+<div class="flex items-start gap-5">
+<div class="mt-1 w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary text-2xl">support_agent</span>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-1">Geliştirici Notu</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                Geri bildirimleriniz bizim için değerlidir. Ayarlar sekmesinden bize ulaşabilirsiniz.
+                            </p>
+</div>
+</div>
+</div>
+<div class="mt-10 flex gap-3">
+<button class="flex-1 py-4 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-dim transition-all duration-300 active:scale-[0.98] shadow-lg shadow-primary/20">
+                        Anladım
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<footer class="bg-transparent mt-auto">
+<div class="flex flex-col items-center justify-center space-y-2 w-full py-8">
+<div class="flex space-x-6 mb-2">
+<a class="text-[10px] font-medium tracking-widest uppercase text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-colors" href="#">Kullanım</a>
+<a class="text-[10px] font-medium tracking-widest uppercase text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-colors" href="#">Gizlilik</a>
+</div>
+<p class="text-[10px] font-medium tracking-widest uppercase text-slate-400 dark:text-slate-500 opacity-80">© 2024 Kinetic Softness v1.0.0</p>
+</div>
+</footer>
+</body></html>

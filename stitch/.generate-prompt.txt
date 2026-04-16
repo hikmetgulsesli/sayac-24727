@@ -1,0 +1,199 @@
+# Ürün Gereksinimleri Dokümanı — Sayac Uygulaması
+
+## 1. Genel Bakış
+
+Sayac uygulaması, kullanıcıların basit ama etkili bir şekilde sayım yapmasını sağlayan bir web uygulamasıdır. Artır, azalt ve sıfırla işlemleri ile sayıyı kontrol edebilir, ayrıca tarayıcı kapansa bile veriyi localStorage üzerinden koruyabilir. Hedef kitle genel kullanıcılardır; her yaştan ve teknik seviyeden kişi rahatça kullanabilir. Türkçe arayüz ile yerel bir deneyim sunulur.
+
+## 2. Hedefler
+
+- Kullanıcı sayıyı birer birer artırabilir
+- Kullanıcı sayıyı birer birer azaltabilir
+- Kullanıcı sayacı sıfırlayabilir (0'a geri döndürür)
+- Sayı değişiklikleri localStorage'da kalıcı olarak saklanır
+- Tarayıcı yeniden açıldığında en son sayı değeri geri yüklenir
+- Mobil uyumlu, dokunmatik ekranlarda rahat kullanım
+- Hızlı yükleme, 2 saniyeden kısa ilk görünüm
+- Klavye desteği (Enter ile artır, Escape ile sıfırla)
+- Erişilebilir tasarım, ekran okuyucu uyumlu
+- Minimum 44x44px dokunma hedefleri
+
+## 3. Tech Stack Detayı
+
+- **Framework:** React 18
+- **Build:** Vite 5
+- **Styling:** Tailwind CSS 3
+- **State:** React useState + useEffect (localStorage senkronizasyonu)
+- **Storage:** localStorage (tarayıcı yerel depolama)
+- **Routing:** Yok (tek sayfa SPA)
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayı Artırma
+- "+1" butonuna tıklama veya Enter tuşu ile sayı 1 artırılır
+- Maksimum değer: 999.999.999
+- Her artırma işlemi localStorage'a kaydedilir
+- Başarı durumunda sayı ekranda güncellenir, görsel animasyon oynar
+
+### 4.2 Sayı Azaltma
+- "-1" butonuna tıklama veya klavyede belirli bir kısayol ile sayı 1 azaltılır
+- Minimum değer: -999.999.999
+- Sıfırın altına düşülebilir (negatif sayılar desteklenir)
+- Her azaltma işlemi localStorage'a kaydedilir
+
+### 4.3 Sıfırlama
+- "Sıfırla" butonu sayıyı 0'a ayarlar
+- Onay gerektirmez — doğrudan sıfırlar
+- localStorage'daki değer 0 olarak güncellenir
+
+### 4.4 LocalStorage Kalıcılığı
+- Sayı her değiştiğinde otomatik olarak localStorage'a yazılır
+- Key: "sayac_deger"
+- Değer: JSON formatında integer
+- Sayfa yüklendiğinde localStorage'dan değer okunur; yoksa 0 başlanır
+
+### 4.5 Hata Durumları
+- localStorage erişilemezse: uyarı gösterilir "Depolama alanına erişilemiyor, sayınız kalıcı olmayabilir."
+- Maksimum değer aşıldığında: "Maksimum değere ulaşıldı" mesajı gösterilir
+- Minimum değer aşıldığında: "Minimum değere ulaşıldı" mesajı gösterilir
+
+## 5. Veri Modeli
+
+### Entity: Sayac
+| Alan | Tip | Açıklama |
+|------|-----|----------|
+| deger | integer | Şu anki sayı değeri |
+| minDeger | integer | -999999999 |
+| maxDeger | integer | 999999999 |
+| sonGuncelleme | ISO date string | Son değişiklik zamanı |
+
+LocalStorage Key: "sayac_deger" → integer değer
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System Seçimi
+
+**Aesthetic:** Playful — Yumuşak köşeler, canlı renkler, animasyonlu geçişler
+
+**Renk Paleti:**
+- Primary: #6366F1 (Indigo 500)
+- Primary Hover: #4F46E5 (Indigo 600)
+- Secondary: #F59E0B (Amber 500)
+- Background: #F8FAFC (Slate 50)
+- Surface: #FFFFFF
+- Text Primary: #1E293B (Slate 800)
+- Text Secondary: #64748B (Slate 500)
+- Border: #E2E8F0 (Slate 200)
+- Success: #10B981 (Emerald 500)
+- Error: #EF4444 (Red 500)
+- Warning: #F59E0B (Amber 500)
+
+**Tipografi:**
+- Heading: Inter (Google Fonts), 700 weight
+- Body: Inter, 400 weight
+- Monospace (sayı): JetBrains Mono, 700 weight
+
+**Icon Library:** Lucide React
+
+### 6.2 Spacing & Components
+
+**Spacing Scale:** 4, 8, 12, 16, 24, 32, 48, 64 px
+
+**Border Radius:**
+- Small: 8px (butonlar)
+- Medium: 16px (kartlar)
+- Large: 24px (container)
+
+**Shadow:**
+- sm: 0 1px 2px rgba(0,0,0,0.05)
+- md: 0 4px 6px -1px rgba(0,0,0,0.1)
+- lg: 0 10px 15px -3px rgba(0,0,0,0.1)
+
+**Bileşenler:**
+- Buton: yuvarlak köşe, hover'da scale(1.05), active'de scale(0.95)
+- Sayaç gösterge: büyük monospace font, ortalanmış
+- Kart: beyaz arka plan, orta gölge, 16px border-radius
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme: < 1 saniye (Vite build)
+- Bundle size hedefi: < 100KB gzipped
+- Sayı güncellemesi: < 16ms (60fps)
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Klavye navigasyonu: Tab ile tüm butonlara erişilebilir
+- ARIA labels: Tüm butonlarda aria-label
+- Kontrast oranı: >= 4.5:1 (text), 3:1 (large text)
+- Focus state: Tüm interactive elementlerde focus ring
+- Touch hedefleri: >= 44x44 px
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: mobile 320px+ → desktop 1920px+
+
+## 8. Proje Yapısı
+
+```
+src/
+├── components/
+│   ├── Counter.tsx        # Ana sayaç bileşeni
+│   ├── CounterButton.tsx  # Artır/Azalt butonları
+│   └── ResetButton.tsx    # Sıfırla butonu
+├── hooks/
+│   └── useCounter.ts      # Sayac state ve localStorage hook'u
+├── utils/
+│   └── storage.ts         # localStorage yardımcı fonksiyonları
+├── types/
+│   └── index.ts           # TypeScript tipleri
+├── App.tsx
+├── main.tsx
+└── index.css              # Tailwind ve özel stiller
+```
+
+## 9. Window State
+
+```javascript
+window.app = {
+  state: 'idle',
+  counter: 0,
+  min: -999999999,
+  max: 999999999,
+  storageKey: 'sayac_deger'
+}
+```
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | main | Sayı gösterimi, artır/azalt/sıfırla butonları |
+| 2 | Bilgi Paneli | info | Klavye kısayolları, min/max değer bilgisi |
+| 3 | Uyarı Mesajı | alert | Maksimum/minimum değere ulaşıldığında gösterilir |
+
+## 11. Klavye Kısayolları
+
+| Tuş | Eylem |
+|-----|-------|
+| Enter | Sayıyı artır (+1) |
+| Backspace | Sayıyı azalt (-1) |
+| Escape | Sayacı sıfırla |
+| R | Sıfırla (alternative) |
+
+## 12. Animasyonlar
+
+- Sayı değiştiğinde: scale pulse (1.0 → 1.1 → 1.0, 150ms)
+- Buton hover: scale(1.05), 100ms ease-out
+- Buton active: scale(0.95), 50ms ease-in
+- Sıfırlama: tüm sayaç alanı pulse efekti
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

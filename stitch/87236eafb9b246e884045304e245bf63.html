@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#510017",
+                    "on-primary-fixed": "#000000",
+                    "outline": "#747779",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-tertiary": "#ffeef4",
+                    "on-background": "#2c2f31",
+                    "tertiary-fixed": "#ff8ed2",
+                    "on-secondary-fixed": "#4c2e00",
+                    "primary-container": "#9396ff",
+                    "surface-container-low": "#eef1f3",
+                    "on-tertiary-fixed-variant": "#6e1354",
+                    "surface-container-high": "#dfe3e6",
+                    "primary": "#4647d3",
+                    "primary-dim": "#3939c7",
+                    "on-surface-variant": "#595c5e",
+                    "error-container": "#f74b6d",
+                    "secondary-container": "#ffc885",
+                    "inverse-primary": "#8083ff",
+                    "on-secondary": "#fff0e3",
+                    "primary-fixed-dim": "#8387ff",
+                    "background": "#f5f7f9",
+                    "outline-variant": "#abadaf",
+                    "on-secondary-fixed-variant": "#724700",
+                    "inverse-surface": "#0b0f10",
+                    "on-primary": "#f4f1ff",
+                    "on-primary-container": "#0a0081",
+                    "surface-tint": "#4647d3",
+                    "primary-fixed": "#9396ff",
+                    "error": "#b41340",
+                    "tertiary-dim": "#882a69",
+                    "secondary-fixed-dim": "#ffb554",
+                    "on-surface": "#2c2f31",
+                    "surface": "#f5f7f9",
+                    "on-tertiary-container": "#63054a",
+                    "on-secondary-container": "#663f00",
+                    "on-tertiary-fixed": "#3b002b",
+                    "surface-container-highest": "#d9dde0",
+                    "surface-dim": "#d0d5d8",
+                    "tertiary": "#963776",
+                    "on-error": "#ffefef",
+                    "secondary-fixed": "#ffc885",
+                    "surface-variant": "#d9dde0",
+                    "surface-container": "#e5e9eb",
+                    "secondary-dim": "#714600",
+                    "error-dim": "#a70138",
+                    "secondary": "#815100",
+                    "on-primary-fixed-variant": "#0e009d",
+                    "tertiary-fixed-dim": "#ef81c4",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#ff8ed2",
+                    "surface-bright": "#f5f7f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"],
+                    "mono": ["JetBrains Mono", "monospace"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .tonal-shadow {
+            box-shadow: 0 20px 40px -10px rgba(44, 47, 49, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#f5f7f9] dark:bg-slate-950">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="text-xl font-black text-indigo-600 dark:text-indigo-400 tracking-tighter">
+                SAYACIM
+            </div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-indigo-700 dark:text-indigo-300 font-semibold transition-colors duration-300" href="#">Giriş</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-300 px-3 py-1 rounded-md" href="#">Geçmiş</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-300 px-3 py-1 rounded-md" href="#">İstatistikler</a>
+</nav>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center px-4 pt-20 pb-12">
+<div class="relative w-full max-w-2xl">
+<!-- Decorative background elements -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<!-- Main Counter Card -->
+<div class="relative bg-surface-container-lowest p-8 md:p-16 rounded-xl tonal-shadow flex flex-col items-center justify-center overflow-hidden border border-outline-variant/10">
+<!-- Label -->
+<div class="mb-8">
+<span class="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-primary/60 bg-primary/5 px-4 py-1 rounded-full">
+                        Canlı Sayaç
+                    </span>
+</div>
+<!-- Central Gauge / Counter Display -->
+<div class="relative mb-12 flex items-center justify-center">
+<!-- Subtle ring background -->
+<div class="absolute inset-0 scale-150 opacity-5">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="2"></circle>
+</svg>
+</div>
+<div class="font-mono text-8xl md:text-[10rem] font-extrabold text-primary tracking-tighter leading-none select-none">
+                        042
+                    </div>
+</div>
+<!-- Action Controls Cluster -->
+<div class="w-full max-w-md flex flex-col gap-6">
+<!-- Main Increment/Decrement Row -->
+<div class="flex gap-4 w-full">
+<button class="flex-1 group relative bg-surface-container-high hover:bg-surface-container-highest transition-all duration-300 rounded-lg p-6 flex flex-col items-center justify-center active:scale-95">
+<div class="text-secondary font-headline font-extrabold text-2xl group-hover:scale-110 transition-transform">-1</div>
+<span class="font-sans text-[10px] font-medium tracking-widest uppercase mt-2 text-secondary/70">AZALT</span>
+</button>
+<button class="flex-1 group relative bg-primary hover:bg-primary-dim transition-all duration-300 rounded-lg p-6 flex flex-col items-center justify-center active:scale-95 shadow-lg shadow-primary/20">
+<div class="text-on-primary font-headline font-extrabold text-2xl group-hover:scale-110 transition-transform">+1</div>
+<span class="font-sans text-[10px] font-medium tracking-widest uppercase mt-2 text-on-primary/80">ARTIR</span>
+</button>
+</div>
+<!-- Reset Action -->
+<div class="flex justify-center">
+<button class="group flex items-center space-x-2 px-8 py-3 rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-slate-400 group-hover:rotate-180 transition-transform duration-500" data-icon="refresh">refresh</span>
+<span class="font-sans text-[10px] font-semibold tracking-widest uppercase text-slate-500">SIFIRLA</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Asymmetric Info Card (Bento Style Sub-element) -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2 bg-surface-container p-6 rounded-lg flex items-center justify-between border border-white/50">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full bg-white/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<div class="font-headline font-bold text-sm">Günlük Hedef</div>
+<div class="text-xs text-slate-500">100 birim hedefine ulaşıldı</div>
+</div>
+</div>
+<div class="h-1.5 w-24 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%]"></div>
+</div>
+</div>
+<div class="bg-secondary-container/10 p-6 rounded-lg flex flex-col justify-center border border-secondary-container/20">
+<div class="font-sans text-[9px] font-bold tracking-widest uppercase text-secondary/60 mb-1">SON İŞLEM</div>
+<div class="font-mono font-bold text-lg text-secondary">+1 ARTIRILDI</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-transparent py-8">
+<div class="flex flex-col items-center justify-center space-y-2 w-full">
+<div class="flex space-x-6 mb-2">
+<a class="font-sans text-[10px] font-medium tracking-widest uppercase text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-colors" href="#">Kullanım</a>
+<a class="font-sans text-[10px] font-medium tracking-widest uppercase text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-colors" href="#">Gizlilik</a>
+</div>
+<div class="font-sans text-[10px] font-medium tracking-widest uppercase text-slate-400 opacity-80">
+                © 2024 KINETIC SOFTNESS V1.0.0
+            </div>
+</div>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 py-3 flex justify-around items-center border-t border-slate-100">
+<button class="flex flex-col items-center space-y-1 text-indigo-700">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">ANA SAYFA</span>
+</button>
+<button class="flex flex-col items-center space-y-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px] font-bold">GEÇMİŞ</span>
+</button>
+<button class="flex flex-col items-center space-y-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-bold">VERİ</span>
+</button>
+</div>
+</body></html>
